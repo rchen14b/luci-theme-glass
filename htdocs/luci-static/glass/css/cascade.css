@@ -556,7 +556,12 @@ h4 {
 }
 /* ---- Status indicators (center of header) ---- */
 #status-indicators {
-  margin: 0 auto;
+  /* Centered on the whole header bar, not on the space left between the
+     title and the action pill */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
   gap: var(--space-sm);
   padding: 4px var(--space-md);
   height: 2.25rem;
@@ -671,6 +676,12 @@ h4 {
 .header-actions [data-indicator][data-style="active"] {
   color: var(--color-primary);
 }
+/* Separate the theme toggle from LuCI indicators (refresh, unsaved changes) */
+.header-actions > * + * {
+  border-left: 0.5px solid rgba(128, 128, 128, 0.25);
+  padding-left: var(--space-sm);
+}
+
 /* ---- Theme toggle button ---- */
 .theme-toggle {
   display: flex;
