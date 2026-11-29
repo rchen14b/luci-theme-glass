@@ -1991,6 +1991,13 @@ body.modal-overlay-active #modal_overlay {
   pointer-events: none;
   margin-right: var(--space-sm);
 }
+
+/* LuCI wraps each checkbox in a <form>; as a plain block it sits the
+   checkbox on the text baseline, above the label's center */
+.cbi-dropdown[open] li > form {
+  display: flex;
+  align-items: center;
+}
 /* ==========================================================================
    Login Page (sysauth) — luci-theme-glass
    ========================================================================== */
