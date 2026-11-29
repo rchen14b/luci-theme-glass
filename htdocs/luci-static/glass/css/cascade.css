@@ -2196,6 +2196,12 @@ body.modal-overlay-active #modal_overlay {
     text-align: left;
     overflow-wrap: anywhere;
   }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .th .nowrap,
+  .table:not(:has(.cbi-progressbar)) .tr .th .nowrap,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td .nowrap,
+  .table:not(:has(.cbi-progressbar)) .tr .td .nowrap {
+    white-space: normal;
+  }
   table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td[data-title]::before,
   .table:not(:has(.cbi-progressbar)) .tr .td[data-title]::before {
     content: attr(data-title);
