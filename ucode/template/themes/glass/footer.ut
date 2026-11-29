@@ -29,6 +29,32 @@
   L.require('status-glass');
 {% endif %}
 
+  (function() {
+    function updatePollIndicator() {
+      var indicator = document.querySelector('#indicators [data-indicator="poll-status"][data-clickable]');
+      if (!indicator) return;
+
+      if (!indicator.hasAttribute('data-glass-poll-icon')) {
+        indicator.setAttribute('data-glass-poll-icon', '');
+        indicator.setAttribute('role', 'button');
+        indicator.tabIndex = 0;
+        indicator.addEventListener('keydown', function(ev) {
+          if (ev.key !== 'Enter' && ev.key !== ' ') return;
+          ev.preventDefault();
+          if (!ev.repeat) indicator.click();
+        });
+      }
+      indicator.title = indicator.textContent;
+    }
+
+    document.addEventListener('luci-loaded', updatePollIndicator);
+    ['poll-start', 'poll-stop'].forEach(function(event) {
+      document.addEventListener(event, function() {
+        queueMicrotask(updatePollIndicator);
+      });
+    });
+  })();
+
   if (history.scrollRestoration) history.scrollRestoration = 'manual';
 
   (function() {
