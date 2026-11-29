@@ -1062,6 +1062,22 @@ body.has-sub-nav #content-wrap {
   flex: 1;
   min-width: 0;
 }
+
+/* Row actions rendered without whitespace between buttons
+   (e.g. Network → Interfaces) */
+.cbi-section-actions > div {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+/* Buttons on their own line below an input (e.g. System → Local Time) */
+.cbi-value-field br + .control-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-xs);
+}
 /* ---- Inputs ---- */
 .cbi-input-text,
 .cbi-input-password,
