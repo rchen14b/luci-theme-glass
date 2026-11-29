@@ -14,13 +14,14 @@
     }
   }
 
+  /* Same gap on both sides once the sidebar becomes an overlay */
   #header {
-    left: 0;
+    left: var(--sidebar-gap);
   }
 
   #header-sub {
-    left: 0;
-    max-width: calc(100vw - var(--sidebar-gap));
+    left: var(--sidebar-gap);
+    max-width: calc(100vw - var(--sidebar-gap) * 2);
   }
 
   #content-wrap {
