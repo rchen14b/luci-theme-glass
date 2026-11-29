@@ -177,6 +177,12 @@
     new MutationObserver(function() {
       processContent();
     }).observe(content, { childList: true, subtree: true });
+
+    /* Expose the (possibly wrapped) sub-nav height to CSS */
+    if (headerSub && window.ResizeObserver)
+      new ResizeObserver(function() {
+        document.documentElement.style.setProperty('--header-sub-h', headerSub.offsetHeight + 'px');
+      }).observe(headerSub);
   })();
 </script>
 {% endif %}
