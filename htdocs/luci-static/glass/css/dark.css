@@ -337,3 +337,10 @@ div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
 ::selection {
   background: rgba(var(--color-primary-rgb), 0.35);
 }
+
+@media (max-width: 640px) {
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr:hover,
+  .table:not(:has(.cbi-progressbar)) .tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+  }
+}

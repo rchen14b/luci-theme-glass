@@ -2252,6 +2252,35 @@ body.modal-overlay-active #modal_overlay {
     width: auto;
     min-width: 0;
   }
+  /* Card rows: highlight the whole row as one rounded rectangle instead of
+     tinting each cell (cells have different heights) */
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr,
+  .table:not(:has(.cbi-progressbar)) .tr {
+    border-radius: var(--radius-md);
+    transition: background var(--transition-fast);
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr:hover,
+  .table:not(:has(.cbi-progressbar)) .tr:hover {
+    background: rgba(0, 0, 0, 0.02);
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr:hover .td,
+  .table:not(:has(.cbi-progressbar)) .tr:hover .td {
+    background: transparent;
+  }
+  /* Badges (e.g. "Access Point (AP) …" in the station list) wrap inside
+     their cell instead of overlapping the next column */
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .td .ifacebadge,
+  .table:not(:has(.cbi-progressbar)) .td .ifacebadge {
+    display: inline-block;
+    min-width: 0;
+    max-width: 100%;
+    white-space: normal;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .td .ifacebadge > img,
+  .table:not(:has(.cbi-progressbar)) .td .ifacebadge > img {
+    vertical-align: middle;
+    margin-right: var(--space-xs);
+  }
   .table:has(.cbi-progressbar) {
     display: table;
   }
