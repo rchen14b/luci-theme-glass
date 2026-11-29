@@ -932,6 +932,11 @@ body.has-sub-nav #content-wrap {
 .cbi-section:has(.cbi-dropdown[open]) {
   z-index: var(--z-dropdown);
 }
+/* Hover tooltips (e.g. Status → Port status) must not be clipped by the
+   scroll container; sections with tables keep horizontal scrolling */
+.cbi-section:not(:has(table, .table)):has(.cbi-tooltip-container) {
+  overflow: visible;
+}
 .cbi-section .cbi-section {
   padding: 0;
   margin-bottom: 0;
