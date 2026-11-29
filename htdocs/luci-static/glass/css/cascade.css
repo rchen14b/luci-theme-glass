@@ -2250,6 +2250,7 @@ div[style*="display:grid;grid-template-columns:repeat"] {
   margin-bottom: var(--space-lg) !important;
 }
 div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
+  position: relative;
   margin: 0 !important;
   padding: 0 !important;
   text-align: center;
@@ -2262,6 +2263,9 @@ div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
   border: 0.5px solid rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 1px 4px rgba(0, 0, 0, 0.04), 0 0 0 0.5px rgba(255, 255, 255, 0.08) inset, 0 0 12px rgba(255, 255, 255, 0.1) inset !important;
   /* Zone color bar */
+}
+div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox:has(.cbi-tooltip-container:hover) {
+  z-index: 1;
 }
 div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox > .ifacebox-head {
   padding: var(--space-xs) var(--space-sm);
