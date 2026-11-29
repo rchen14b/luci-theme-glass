@@ -85,10 +85,92 @@
     }
   }
 
-  table.cbi-section-table,
-  .table {
-    display: block;
-    overflow-x: auto;
+  /* Tables become stacked cards (like Bootstrap's mobile.css) so row
+     action buttons stay on screen instead of hiding behind a horizontal
+     scroll. Tables with progress bars (status overview) keep table layout. */
+  table.cbi-section-table:not(:has(.cbi-progressbar)),
+  .table:not(:has(.cbi-progressbar)) {
+    display: flex;
+    flex-direction: column;
+    overflow-x: visible;
+
+    > thead,
+    > tbody,
+    > tfoot {
+      display: contents;
+    }
+
+    .tr {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      padding: var(--space-sm) 0;
+      border-bottom: 0.5px solid var(--color-separator);
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+
+    .tr.table-titles,
+    .tr.cbi-section-table-titles,
+    .tr.cbi-section-table-descr {
+      display: none;
+    }
+
+    .tr .th,
+    .tr .td {
+      display: block;
+      flex: 1 1 50%;
+      min-width: 0;
+      padding: var(--space-xs) var(--space-sm);
+      border-bottom: none;
+      text-align: left;
+      overflow-wrap: anywhere;
+    }
+
+    .tr .td[data-title]::before {
+      content: attr(data-title);
+      display: block;
+      font-size: 0.75rem;
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text-secondary);
+    }
+
+    .tr .td[data-widget="button"] {
+      flex: 1 1 30%;
+
+      &::before {
+        content: none;
+      }
+
+      .cbi-button {
+        width: 100%;
+      }
+    }
+
+    .tr .td.cbi-section-actions,
+    .tr .td:last-child:has(.cbi-button) {
+      flex-basis: 100%;
+      text-align: left;
+      white-space: normal;
+
+      &::before {
+        content: none;
+      }
+
+      > div {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-xs);
+      }
+
+      .cbi-button {
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 0;
+      }
+    }
   }
 
   .table:has(.cbi-progressbar) {

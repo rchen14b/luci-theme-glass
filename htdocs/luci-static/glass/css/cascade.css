@@ -2147,10 +2147,104 @@ body.modal-overlay-active #modal_overlay {
   .cbi-tabmenu li a {
     white-space: nowrap;
   }
-  table.cbi-section-table,
-  .table {
+  /* Tables become stacked cards (like Bootstrap's mobile.css) so row
+     action buttons stay on screen instead of hiding behind a horizontal
+     scroll. Tables with progress bars (status overview) keep table layout. */
+  table.cbi-section-table:not(:has(.cbi-progressbar)),
+  .table:not(:has(.cbi-progressbar)) {
+    display: flex;
+    flex-direction: column;
+    overflow-x: visible;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) > thead,
+  .table:not(:has(.cbi-progressbar)) > thead,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) > tbody,
+  .table:not(:has(.cbi-progressbar)) > tbody,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) > tfoot,
+  .table:not(:has(.cbi-progressbar)) > tfoot {
+    display: contents;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr,
+  .table:not(:has(.cbi-progressbar)) .tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    padding: var(--space-sm) 0;
+    border-bottom: 0.5px solid var(--color-separator);
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr:last-child,
+  .table:not(:has(.cbi-progressbar)) .tr:last-child {
+    border-bottom: none;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr.table-titles,
+  .table:not(:has(.cbi-progressbar)) .tr.table-titles,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr.cbi-section-table-titles,
+  .table:not(:has(.cbi-progressbar)) .tr.cbi-section-table-titles,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr.cbi-section-table-descr,
+  .table:not(:has(.cbi-progressbar)) .tr.cbi-section-table-descr {
+    display: none;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .th,
+  .table:not(:has(.cbi-progressbar)) .tr .th,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td,
+  .table:not(:has(.cbi-progressbar)) .tr .td {
     display: block;
-    overflow-x: auto;
+    flex: 1 1 50%;
+    min-width: 0;
+    padding: var(--space-xs) var(--space-sm);
+    border-bottom: none;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td[data-title]::before,
+  .table:not(:has(.cbi-progressbar)) .tr .td[data-title]::before {
+    content: attr(data-title);
+    display: block;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-text-secondary);
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td[data-widget="button"],
+  .table:not(:has(.cbi-progressbar)) .tr .td[data-widget="button"] {
+    flex: 1 1 30%;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td[data-widget="button"]::before,
+  .table:not(:has(.cbi-progressbar)) .tr .td[data-widget="button"]::before {
+    content: none;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td[data-widget="button"] .cbi-button,
+  .table:not(:has(.cbi-progressbar)) .tr .td[data-widget="button"] .cbi-button {
+    width: 100%;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions,
+  .table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button),
+  .table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button) {
+    flex-basis: 100%;
+    text-align: left;
+    white-space: normal;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions::before,
+  .table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions::before,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button)::before,
+  .table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button)::before {
+    content: none;
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions > div,
+  .table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions > div,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button) > div,
+  .table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button) > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions .cbi-button,
+  .table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions .cbi-button,
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button) .cbi-button,
+  .table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button) .cbi-button {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
   }
   .table:has(.cbi-progressbar) {
     display: table;
