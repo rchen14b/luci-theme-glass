@@ -2242,6 +2242,7 @@ body.modal-overlay-active #modal_overlay {
   .table:not(:has(.cbi-progressbar)) .tr .td:last-child:has(.cbi-button) > div {
     display: flex;
     flex-wrap: wrap;
+    justify-content: flex-end;
     gap: var(--space-xs);
   }
   table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions .cbi-button,
