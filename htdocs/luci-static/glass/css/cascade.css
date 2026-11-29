@@ -1132,6 +1132,19 @@ select:focus {
   border-color: var(--color-primary);
   box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.15);
 }
+/* Selected value centered, expand arrow pinned to the right edge */
+.cbi-dropdown:not(.btn):not(.cbi-button) > ul:not(.dropdown) {
+  flex: 1 1 auto;
+  min-width: 0;
+  justify-content: center;
+}
+.cbi-dropdown:not(.btn):not(.cbi-button) > ul:not(.dropdown) > li[display] {
+  justify-content: center;
+  text-align: center;
+}
+.cbi-dropdown:not(.btn):not(.cbi-button) > .open {
+  margin-left: auto;
+}
 /* ---- Buttons — glass-ui pattern ---- */
 .btn,
 .cbi-button {

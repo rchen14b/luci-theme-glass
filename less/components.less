@@ -235,6 +235,22 @@ select {
     border-color: var(--color-primary);
     box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.15);
   }
+
+  /* Selected value centered, expand arrow pinned to the right edge */
+  > ul:not(.dropdown) {
+    flex: 1 1 auto;
+    min-width: 0;
+    justify-content: center;
+
+    > li[display] {
+      justify-content: center;
+      text-align: center;
+    }
+  }
+
+  > .open {
+    margin-left: auto;
+  }
 }
 
 /* ---- Buttons — glass-ui pattern ---- */
