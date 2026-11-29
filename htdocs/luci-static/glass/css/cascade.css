@@ -2243,7 +2243,7 @@ body.modal-overlay-active #modal_overlay {
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: var(--space-xs);
+    gap: var(--space-sm);
   }
   table.cbi-section-table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions .cbi-button,
   .table:not(:has(.cbi-progressbar)) .tr .td.cbi-section-actions .cbi-button,
