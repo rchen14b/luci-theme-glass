@@ -194,15 +194,15 @@
   }
   /* Badges (e.g. "Access Point (AP) …" in the station list) wrap inside
      their cell instead of overlapping the next column */
-  table.cbi-section-table:not(:has(.cbi-progressbar)) .td .ifacebadge,
-  .table:not(:has(.cbi-progressbar)) .td .ifacebadge {
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .td .ifacebadge:not(.cbi-tooltip),
+  .table:not(:has(.cbi-progressbar)) .td .ifacebadge:not(.cbi-tooltip) {
     display: inline-block;
     min-width: 0;
     max-width: 100%;
     white-space: normal;
   }
-  table.cbi-section-table:not(:has(.cbi-progressbar)) .td .ifacebadge > img,
-  .table:not(:has(.cbi-progressbar)) .td .ifacebadge > img {
+  table.cbi-section-table:not(:has(.cbi-progressbar)) .td .ifacebadge:not(.cbi-tooltip) > img,
+  .table:not(:has(.cbi-progressbar)) .td .ifacebadge:not(.cbi-tooltip) > img {
     vertical-align: middle;
     margin-right: var(--space-xs);
   }
