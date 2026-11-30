@@ -132,21 +132,7 @@
     }
   </style>
   {% endif %}
-  <script>
-  (function(){
-    var d=document.getElementById('dark-styles'),m=document.getElementById('meta-theme-color'),s;
-    try{s=localStorage.getItem('glass-theme')}catch(e){}
-    if(s){
-      if(s==='dark'){d.media='all';if(m)m.content='#2c2e3a'}
-      else if(s==='light'){d.media='not all';if(m)m.content='#f5f5f7'}
-      else{s='auto';d.media='(prefers-color-scheme: dark)';if(m)m.content=window.matchMedia('(prefers-color-scheme: dark)').matches?'#2c2e3a':'#f5f5f7'}
-    }else{
-      var media=d.media;
-      if(media==='all')s='dark';else if(media==='not all')s='light';else{s='auto';if(m)m.content=window.matchMedia('(prefers-color-scheme: dark)').matches?'#2c2e3a':'#f5f5f7'}
-    }
-    document.documentElement.dataset.theme=s;
-  })();
-  </script>
+  {% include('themes/glass/theme-mode'); %}
   {% if (node?.css): %}
   <link rel="stylesheet" href="{{ resource }}/{{ node.css }}">
   {% endif %}
