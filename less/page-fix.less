@@ -367,8 +367,9 @@ progress {
     inset 0 0 6px rgba(255, 255, 255, 0.08);
 }
 
-/* File upload */
-.cbi-filebrowser {
+/* File upload — LuCI keeps an empty container until browsing (.open) */
+.cbi-filebrowser.open {
+  margin-top: var(--space-sm);
   border-radius: var(--radius-md);
   padding: var(--space-lg);
   background-image: linear-gradient(
