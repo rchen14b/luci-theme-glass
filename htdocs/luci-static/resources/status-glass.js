@@ -20,6 +20,12 @@ var callDeviceStatus = rpc.declare({
 	params: ['name']
 });
 
+var callCPUUsage = rpc.declare({
+	object: 'luci',
+	method: 'getCPUUsage',
+	expect: { cpuusage: '' }
+});
+
 return baseclass.extend({
 	prevStats: null,
 	prevTime: null,
@@ -27,15 +33,13 @@ return baseclass.extend({
 	netLabel: null,
 	netChecked: false,
 	linkSpeed: null,
-	numCores: 1,
+	previousCpu: null,
+	cpuUsage: null,
+	cpuCores: 1,
+	cpuLoading: false,
+	ramPercent: true,
 
 	__init__: function() {
-		var self = this;
-		/* Detect core count once so load average can be converted to %. */
-		L.resolveDefault(fs.read('/proc/cpuinfo'), '').then(function(text) {
-			var m = text.match(/^processor\s*:/gm);
-			self.numCores = (m && m.length) || 1;
-		});
 		this.setupIndicators();
 	},
 
@@ -91,8 +95,12 @@ return baseclass.extend({
 	fetchAndUpdate: function() {
 		var self = this;
 
-		L.resolveDefault(callSystemInfo(), {}).then(function(info) {
-			self.updateSystem(info);
+		var cpuSample = this.updateCpuSample();
+		Promise.all([
+			cpuSample,
+			L.resolveDefault(callSystemInfo(), {})
+		]).then(function(results) {
+			self.updateSystem(results[1]);
 		});
 
 		if (!this.netChecked) {
@@ -175,25 +183,53 @@ return baseclass.extend({
 		});
 	},
 
+	updateCpuSample: function() {
+		if (this.cpuLoading)
+			return this.cpuSamplePromise || Promise.resolve();
+		this.cpuLoading = true;
+		var self = this;
+		this.cpuSamplePromise = L.resolveDefault(callCPUUsage(), null).then(function(res) {
+			if (res && typeof res === 'string') {
+				var m = res.match(/(\d+)/);
+				self.cpuUsage = m ? Math.min(100, Math.max(0, parseInt(m[1], 10))) : null;
+			} else {
+				self.cpuUsage = null;
+			}
+			self.renderCpuUsage();
+		}).finally(function() {
+			self.cpuLoading = false;
+		});
+		return this.cpuSamplePromise;
+	},
+
+	renderCpuUsage: function() {
+		if (!this.cpuEl) return;
+
+		var pct = this.cpuUsage;
+		var pctStr = pct == null ? '--' : pct + '%';
+		this.cpuEl.querySelector('.indicator-value').textContent = pctStr;
+		if (pct != null) {
+			try { sessionStorage.setItem('glass-status-cpu', pctStr); } catch(e) {}
+			this.setLevel(this.cpuEl, pct < 60 ? 'ok' : pct < 85 ? 'warn' : 'crit');
+		}
+
+		var tip = 'CPU: ' + pctStr;
+		if (this.systemInfo && this.systemInfo.load) {
+			var load1 = this.systemInfo.load[0] / 65536;
+			var load5 = (this.systemInfo.load[1] / 65536).toFixed(2);
+			var load15 = (this.systemInfo.load[2] / 65536).toFixed(2);
+			tip += ' (load ' + load1.toFixed(2) + ' / ' + load5 + ' / ' + load15 + ' on ' +
+				this.cpuCores + (this.cpuCores === 1 ? ' core)' : ' cores)');
+		}
+		this.cpuEl.title = tip;
+	},
+
+
 	updateSystem: function(info) {
+		this.systemInfo = info;
 		if (!info) return;
 
-		if (info.load) {
-			var load1 = info.load[0] / 65536;
-			var load5 = (info.load[1] / 65536).toFixed(2);
-			var load15 = (info.load[2] / 65536).toFixed(2);
-			var pct = Math.min(load1 / this.numCores, 1) * 100;
-			var pctStr = pct.toFixed(0) + '%';
-
-			this.cpuEl.querySelector('.indicator-value').textContent = pctStr;
-			try { sessionStorage.setItem('glass-status-cpu', pctStr); } catch(e) {}
-			this.cpuEl.title = 'CPU: ' + pctStr + ' (load ' + load1.toFixed(2) +
-				' / ' + load5 + ' / ' + load15 + ' on ' + this.numCores +
-				(this.numCores === 1 ? ' core)' : ' cores)');
-
-			var level = pct < 60 ? 'ok' : pct < 85 ? 'warn' : 'crit';
-			this.setLevel(this.cpuEl, level);
-		}
+		this.renderCpuUsage();
 
 		if (info.memory) {
 			var total = info.memory.total;
@@ -265,6 +301,7 @@ return baseclass.extend({
 		if (m > 0) parts.push(m + (m === 1 ? ' min' : ' mins'));
 		return parts.join(', ') || '< 1 min';
 	},
+
 
 	formatBytes: function(bytes) {
 		if (bytes >= 1073741824)
