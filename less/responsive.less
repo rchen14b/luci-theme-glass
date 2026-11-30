@@ -22,6 +22,28 @@
     left: 0;
     max-width: calc(100vw - var(--sidebar-gap));
   }
+  /* Sub-nav tabs wrap onto extra rows instead of being cut off; footer.ut
+     publishes the bar height as --header-sub-h to push the content down.
+     The sliding selector only tracks one row, so mark the active tab itself. */
+  #header-sub {
+    height: auto;
+    min-height: 2.25rem;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+  #header-sub > .tab-slider {
+    display: none;
+  }
+  #header-sub > .sub-tab.active {
+    background: rgba(255, 255, 255, 0.45);
+    box-shadow:
+      0 1px 3px rgba(0, 0, 0, 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.60),
+      inset 0 0 6px rgba(255, 255, 255, 0.15);
+  }
+  body.has-sub-nav #content-wrap {
+    margin-top: calc(44px + max(36px, var(--header-sub-h, 36px)) + var(--sidebar-gap) * 2 + 4px);
+  }
 
   #content-wrap {
     margin-left: 0;
@@ -76,9 +98,10 @@
     padding: var(--space-2xl) var(--space-xl);
   }
 
+  /* Wrap tabs onto extra rows (like Bootstrap) instead of hiding them
+     behind an unmarked horizontal scroll */
   .cbi-tabmenu {
-    overflow-x: auto;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
 
     li a {
       white-space: nowrap;
