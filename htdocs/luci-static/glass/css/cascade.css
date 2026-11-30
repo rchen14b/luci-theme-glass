@@ -984,6 +984,46 @@ body.has-sub-nav #content-wrap {
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
 }
+/* KPI cards: the glass section padding plus the 56px icon squeezed the
+   text column until values broke mid-word. Tighter padding and a value
+   that shrinks instead of wrapping keep every card readable. */
+.Dashboard .dashboard-kpi-row > .cbi-section,
+.Dashboard .dashboard-kpi.cbi-section {
+  padding: var(--space-lg);
+}
+.Dashboard .dashboard-kpi {
+  gap: 10px;
+}
+.Dashboard .dashboard-kpi-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+}
+.Dashboard .dashboard-kpi-icon::after {
+  inset: 10px;
+}
+.Dashboard .dashboard-kpi-value {
+  font-size: 1.25rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.Dashboard .dashboard-temperature .dashboard-kpi-line {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Chart and table cards breathe like ordinary sections but keep grid gaps consistent */
+.Dashboard .dashboard-charts > .cbi-section,
+.Dashboard > .cbi-section {
+  padding: var(--space-lg);
+}
+/* Status badges inside section headings align with the title text */
+.Dashboard h3 .label,
+.cbi-section h3 .label {
+  vertical-align: 0.1em;
+  margin-left: 0.2em;
+}
 /* ---- CBI Sections ---- */
 .cbi-section {
   background: var(--glass-bg);
