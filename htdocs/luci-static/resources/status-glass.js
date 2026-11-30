@@ -79,6 +79,7 @@ return baseclass.extend({
 	setupIndicators: function() {
 		this.container = document.getElementById('status-indicators');
 		if (!this.container) return;
+		this.ramPercent = this.container.getAttribute('data-ram-percent') !== '0';
 
 		this.cpuEl = this.createIndicator('cpu', 'CPU Load');
 		this.ramEl = this.createIndicator('ram', 'Memory Usage');
@@ -224,6 +225,28 @@ return baseclass.extend({
 		this.cpuEl.title = tip;
 	},
 
+	getMemoryUsage: function(memory) {
+		if (!memory) return null;
+
+		var total = Number(memory.total);
+		if (!Number.isFinite(total) || total <= 0)
+			return null;
+
+		var used = null;
+		if (Number.isFinite(Number(memory.free)))
+			used = total - Number(memory.free);
+		else if (Number.isFinite(Number(memory.available)))
+			used = total - Number(memory.available);
+		if (used == null)
+			return null;
+
+		used = Math.min(total, Math.max(0, used));
+		return {
+			total: total,
+			used: used,
+			percent: used / total * 100
+		};
+	},
 
 	updateSystem: function(info) {
 		this.systemInfo = info;
@@ -231,14 +254,13 @@ return baseclass.extend({
 
 		this.renderCpuUsage();
 
-		if (info.memory) {
-			var total = info.memory.total;
-			var avail = info.memory.available || info.memory.free;
-			var used = total - avail;
-			var pct = (used / total * 100).toFixed(0);
-			this.ramEl.querySelector('.indicator-value').textContent = pct + '%';
-			try { sessionStorage.setItem('glass-status-ram', pct + '%'); } catch(e) {}
-			this.ramEl.title = 'RAM: ' + this.formatBytes(used) + ' / ' + this.formatBytes(total) + ' (' + pct + '% used)';
+		var memory = this.getMemoryUsage(info.memory);
+		if (memory) {
+			var pct = Math.round(memory.percent);
+			var text = this.ramPercent ? pct + '%' : this.formatMemoryPair(memory.used, memory.total);
+			this.ramEl.querySelector('.indicator-value').textContent = text;
+			try { sessionStorage.setItem('glass-status-ram', text); } catch(e) {}
+			this.ramEl.title = 'RAM: ' + this.formatBytes(memory.used) + ' / ' + this.formatBytes(memory.total) + ' (' + pct + '% used)';
 
 			var level = pct < 60 ? 'ok' : pct < 85 ? 'warn' : 'crit';
 			this.setLevel(this.ramEl, level);
@@ -302,6 +324,11 @@ return baseclass.extend({
 		return parts.join(', ') || '< 1 min';
 	},
 
+	formatMemoryPair: function(used, total) {
+		var unit = total >= 1073741824 ? 1073741824 : total >= 1048576 ? 1048576 : 1024;
+		var suffix = unit === 1073741824 ? 'GB' : unit === 1048576 ? 'MB' : 'KB';
+		return (used / unit).toFixed(1) + '/' + (total / unit).toFixed(1) + ' ' + suffix;
+	},
 
 	formatBytes: function(bytes) {
 		if (bytes >= 1073741824)

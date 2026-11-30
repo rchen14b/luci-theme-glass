@@ -260,3 +260,16 @@ msgstr "請先啟用壁紙功能。"
 
 msgid "OK"
 msgstr "確定"
+
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status Bar"
+msgstr "狀態列"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Show memory as percentage"
+msgstr "顯示記憶體百分比"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
+msgstr "在頂欄以百分比顯示記憶體占用。停用後改為顯示已用記憶體和總記憶體。"

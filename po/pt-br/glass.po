@@ -283,3 +283,17 @@ msgstr "Please enable wallpaper feature first."
 
 msgid "OK"
 msgstr "OK"
+
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status Bar"
+msgstr "Barra de estado"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Show memory as percentage"
+msgstr "Mostrar memória como percentagem"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
+msgstr "Exibe o uso de memória no cabeçalho como "
+"percentagem. Desative para mostrar a memória usada e total."

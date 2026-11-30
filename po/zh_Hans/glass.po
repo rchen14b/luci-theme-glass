@@ -374,3 +374,16 @@ msgid ""
 "Keep only one menu section expanded: opening a menu automatically collapses "
 "the others."
 msgstr "只保持一个菜单展开，打开一个菜单时自动收起其他菜单。"
+
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status Bar"
+msgstr "状态条"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Show memory as percentage"
+msgstr "显示内存百分比"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
+msgstr "在顶栏以百分比显示内存占用。禁用后改为显示已用内存和总内存。"

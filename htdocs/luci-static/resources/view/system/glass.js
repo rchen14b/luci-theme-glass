@@ -161,6 +161,13 @@ return view.extend({
 			return node;
 		};
 
+		o = statusSection.option(form.Flag, 'status_memory_percent', _('Show memory as percentage'),
+			_('Display memory usage in the header as a percentage. Disable to show used and total memory instead.'));
+		o.default = '1';
+		o.rmempty = false;
+		o.depends('status_bar', '1');
+		o.retain = true;
+
 		o = statusSection.option(form.Value, 'status_device', _('Throughput device'),
 			_('Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan.'));
 		o.placeholder = _('Auto-detect');

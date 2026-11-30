@@ -273,3 +273,16 @@ msgstr "Please enable wallpaper feature first."
 
 msgid "OK"
 msgstr "OK"
+
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status Bar"
+msgstr "상태 표시줄"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Show memory as percentage"
+msgstr "메모리를 백분율로 표시"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
+msgstr "헤더에 메모리 사용량을 백분율로 표시합니다. 비활성화하면 사용 중인 메모리와 전체 메모리를 표시합니다."
