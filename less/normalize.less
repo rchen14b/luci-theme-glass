@@ -123,7 +123,9 @@ h4 { font-size: 1rem; }
 /* LuCI injects <input type="submit" class="hidden"> at the top of every
    CBI form. Without this rule the input renders as an unstyled browser
    button (seen in PassWall, OpenAppFilter, etc). Both bootstrap and argon
-   themes ship this utility rule. */
+   themes ship this utility rule. LuCI also hides inactive dependent
+   options (e.g. wireless encryption fields) with .hidden, so it must win
+   over component display rules such as .cbi-value { display: flex }. */
 .hidden {
-  display: none;
+  display: none !important;
 }
