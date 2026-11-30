@@ -405,7 +405,12 @@
 
 /* ---- Status indicators (center of header) ---- */
 #status-indicators {
-  margin: 0 auto;
+  /* Centered on the whole header bar, not on the space left between the
+     title and the action pill */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
   display: flex;
   align-items: center;
   gap: var(--space-sm);
@@ -521,6 +526,43 @@
     &[data-style="active"] {
       color: var(--color-primary);
     }
+  }
+}
+
+/* Separate the theme toggle from LuCI indicators (refresh, unsaved changes) */
+.header-actions > * + * {
+  border-left: 0.5px solid rgba(128, 128, 128, 0.25);
+  padding-left: var(--space-sm);
+}
+
+.header-actions [data-glass-poll-icon] {
+  @refresh-path: 'M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15';
+  @slash-path: 'M3 3l18 18';
+
+  height: 24px;
+  gap: 0;
+  font-size: 0;
+  cursor: pointer;
+
+  &:hover {
+    color: var(--color-text);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  &::before {
+    content: "";
+    width: 16px;
+    height: 16px;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='@{refresh-path}'/%3E%3C/svg%3E") center / contain no-repeat;
+  }
+
+  &[data-style="inactive"]::before {
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cmask id='gap'%3E%3Crect width='24' height='24' fill='white' stroke='none'/%3E%3Cpath d='@{slash-path}' stroke-width='6'/%3E%3C/mask%3E%3Cpath d='@{refresh-path}' mask='url(%23gap)'/%3E%3Cpath d='@{slash-path}'/%3E%3C/svg%3E");
   }
 }
 

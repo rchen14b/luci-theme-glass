@@ -556,7 +556,12 @@ h4 {
 }
 /* ---- Status indicators (center of header) ---- */
 #status-indicators {
-  margin: 0 auto;
+  /* Centered on the whole header bar, not on the space left between the
+     title and the action pill */
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
   gap: var(--space-sm);
   padding: 4px var(--space-md);
   height: 2.25rem;
@@ -670,6 +675,34 @@ h4 {
 }
 .header-actions [data-indicator][data-style="active"] {
   color: var(--color-primary);
+}
+/* Separate the theme toggle from LuCI indicators (refresh, unsaved changes) */
+.header-actions > * + * {
+  border-left: 0.5px solid rgba(128, 128, 128, 0.25);
+  padding-left: var(--space-sm);
+}
+.header-actions [data-glass-poll-icon] {
+  height: 24px;
+  gap: 0;
+  font-size: 0;
+  cursor: pointer;
+}
+.header-actions [data-glass-poll-icon]:hover {
+  color: var(--color-text);
+}
+.header-actions [data-glass-poll-icon]:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+.header-actions [data-glass-poll-icon]::before {
+  content: "";
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.header-actions [data-glass-poll-icon][data-style="inactive"]::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cmask id='gap'%3E%3Crect width='24' height='24' fill='white' stroke='none'/%3E%3Cpath d='M3 3l18 18' stroke-width='6'/%3E%3C/mask%3E%3Cpath d='M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15' mask='url(%23gap)'/%3E%3Cpath d='M3 3l18 18'/%3E%3C/svg%3E");
 }
 /* ---- Theme toggle button ---- */
 .theme-toggle {
@@ -2091,12 +2124,13 @@ body.modal-overlay-active #modal_overlay {
   #sidebar.open {
     transform: translateX(0);
   }
+  /* Same gap on both sides once the sidebar becomes an overlay */
   #header {
-    left: 0;
+    left: var(--sidebar-gap);
   }
   #header-sub {
-    left: 0;
-    max-width: calc(100vw - var(--sidebar-gap));
+    left: var(--sidebar-gap);
+    max-width: calc(100vw - var(--sidebar-gap) * 2);
   }
   #content-wrap {
     margin-left: 0;
