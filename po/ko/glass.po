@@ -286,3 +286,20 @@ msgstr "메모리를 백분율로 표시"
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
 msgstr "헤더에 메모리 사용량을 백분율로 표시합니다. 비활성화하면 사용 중인 메모리와 전체 메모리를 표시합니다."
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Throughput device"
+msgstr "처리량 디바이스"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Auto-detect"
+msgstr "자동 감지"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan."
+msgstr "헤더 처리량 표시기가 모니터링하는 네트워크 디바이스. 비워 두면 WAN 디바이스를 자동으로 감지합니다. "
+"PPPoE 및 하드웨어 오프로딩 사용 시 pppoe-wan 대신 물리적 WAN 포트(예: wan)를 선택하세요."
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a network device name"
+msgstr "네트워크 디바이스 이름을 입력하세요"

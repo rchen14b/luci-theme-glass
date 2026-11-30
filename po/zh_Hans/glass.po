@@ -387,3 +387,20 @@ msgstr "显示内存百分比"
 #: htdocs/luci-static/resources/view/system/glass.js
 msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
 msgstr "在顶栏以百分比显示内存占用。禁用后改为显示已用内存和总内存。"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Throughput device"
+msgstr "吞吐监测设备"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Auto-detect"
+msgstr "自动检测"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan."
+msgstr "顶栏吞吐指示器监测的网络设备。留空则自动检测 WAN 设备。使用 PPPoE "
+"和硬件卸载时，请选择物理 WAN 端口（如 wan）而不是 pppoe-wan。"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a network device name"
+msgstr "请输入网络设备名"
