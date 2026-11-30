@@ -25,6 +25,7 @@
   let glass_font_size = '14';
   let glass_menu_accordion = '0';
   let glass_status_device = '';
+  let glass_status_memory_percent = '1';
   let glass_bg_blur = 0;
 
   let cfg = cursor();
@@ -39,6 +40,7 @@
     glass_font_size         = cfg.get_first('glass', 'global', 'font_size')         ?? glass_font_size;
     glass_menu_accordion    = cfg.get_first('glass', 'global', 'menu_accordion')    ?? glass_menu_accordion;
     glass_status_device     = cfg.get_first('glass', 'global', 'status_device')     ?? glass_status_device;
+    glass_status_memory_percent = cfg.get_first('glass', 'global', 'status_memory_percent') ?? glass_status_memory_percent;
     glass_bg_blur           = int(cfg.get_first('glass', 'global', 'bg_blur')       ?? glass_bg_blur);
   }
 
@@ -49,6 +51,9 @@
   /* Linux netdev names only; anything else means auto-detect */
   if (!match(glass_status_device, /^[A-Za-z0-9_.:@-]{1,15}$/))
     glass_status_device = '';
+
+  if (!(glass_status_memory_percent in ['0', '1']))
+    glass_status_memory_percent = '1';
 
   if (type(glass_bg_blur) != 'int' || glass_bg_blur < 0 || glass_bg_blur > 50)
     glass_bg_blur = 0;
@@ -198,7 +203,8 @@
   </nav>
   <div id="header-tabs"></div>
 
-  <div id="status-indicators" data-device="{{ entityencode(glass_status_device, true) }}"></div>
+  <div id="status-indicators" data-device="{{ entityencode(glass_status_device, true) }}"
+    data-ram-percent="{{ glass_status_memory_percent }}"></div>
 
   <div class="header-actions" id="indicators">
     <button class="theme-toggle" id="theme-toggle" type="button" title="Theme: Auto" aria-label="Theme: Auto">

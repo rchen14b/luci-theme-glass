@@ -275,3 +275,33 @@ msgstr "Please enable wallpaper feature first."
 
 msgid "OK"
 msgstr "OK"
+
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Status Bar"
+msgstr "ステータスバー"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Show memory as percentage"
+msgstr "メモリをパーセントで表示"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Display memory usage in the header as a percentage. Disable to show used and total memory instead."
+msgstr "ヘッダーにメモリ使用率をパーセントで表示します。無効にすると使用済みメモリと総メモリを表示します。"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Throughput device"
+msgstr "スループットデバイス"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Auto-detect"
+msgstr "自動検出"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan."
+msgstr "ヘッダーのスループットインジケーターが監視するネットワークデバイス。空のままにすると WAN "
+"デバイスを自動検出します。PPPoE とハードウェアオフロード使用時は pppoe-wan ではなく物理 WAN ポート（例: wan）を選択してください。"
+
+#: htdocs/luci-static/resources/view/system/glass.js
+msgid "Expecting a network device name"
+msgstr "ネットワークデバイス名を入力してください"
