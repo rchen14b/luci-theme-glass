@@ -107,7 +107,7 @@
   <meta name="theme-color" id="meta-theme-color" content="{{ glass_mode == 'dark' ? '#2c2e3a' : '#f5f5f7' }}">
   <title>{{ hostname }}{{ node?.title ? ` - ${striptags(node.title)}` : '' }} - LuCI</title>
   <link rel="icon" href="{{ media }}/img/glass-logo.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="{{ media }}/css/cascade.css">
+  <link rel="stylesheet" href="{{ media }}/css/cascade.css?v={{ glass_css_ver }}">
   <style id="dark-styles" media="{% if (glass_mode == 'dark'): %}all{% elif (glass_mode == 'light'): %}not all{% else %}(prefers-color-scheme: dark){% endif %}">
     {{ dark_css }}
   </style>
