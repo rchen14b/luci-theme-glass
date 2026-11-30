@@ -16,6 +16,12 @@
     z-index: var(--z-dropdown);
   }
 
+  /* Hover tooltips (e.g. Status → Port status) must not be clipped by the
+     scroll container; sections with tables keep horizontal scrolling */
+  &:not(:has(table, .table)):has(.cbi-tooltip-container) {
+    overflow: visible;
+  }
+
   /* Nested sections — flatten (no extra box/padding) */
   .cbi-section {
     padding: 0;
