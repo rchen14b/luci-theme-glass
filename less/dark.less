@@ -4,6 +4,8 @@
    ========================================================================== */
 
 :root {
+  color-scheme: dark;
+
   /* ---- Colors — Dark mode ---- */
   --color-primary: #0A84FF;
   --color-primary-hover: #409cff;
@@ -16,13 +18,15 @@
   --color-info: #64D2FF;
 
   --color-text: #f5f5f7;
-  --color-text-secondary: #98989d;
-  --color-text-tertiary: #636366;
+  --color-text-secondary: #c5c8d0;
+  --color-text-tertiary: #a7aab4;
   --color-text-inverse: #1d1d1f;
 
   --color-bg: #1c1c1e;
   --color-bg-elevated: #2c2c2e;
   --color-bg-secondary: #3a3a3c;
+
+  --glass-accent-text: color-mix(in srgb, var(--color-primary) 50%, white);
 
   --color-border: rgba(255, 255, 255, 0.08);
   --color-border-strong: rgba(255, 255, 255, 0.16);
@@ -161,6 +165,17 @@ select {
       inset 0 2px 4px rgba(0, 0, 0, 0.30),
       inset 0 1px 2px rgba(0, 0, 0, 0.20);
   }
+}
+
+
+.header-actions [data-indicator][data-style="active"] {
+  color: var(--glass-accent-text);
+}
+
+.alert-message.warning .cbi-button-positive {
+  color: var(--color-warning);
+  background-color: var(--color-bg-elevated);
+  border-color: color-mix(in srgb, var(--color-warning) 40%, transparent);
 }
 
 /* Sidebar */
@@ -573,4 +588,11 @@ div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
 /* Selection */
 ::selection {
   background: rgba(var(--color-primary-rgb), 0.35);
+}
+
+/* Save button: the light-mode green rgb(36,138,61) is only 3.9:1 on dark
+   glass; the dark success green reaches WCAG AA */
+.cbi-button-save,
+.cbi-button-save:hover {
+  color: var(--color-success);
 }

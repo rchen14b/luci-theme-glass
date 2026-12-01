@@ -1,0 +1,43 @@
+<script>
+(function() {
+  const sheet = document.getElementById('dark-styles');
+  const meta = document.getElementById('meta-theme-color');
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const modes = ['auto', 'light', 'dark'];
+  const labels = { auto: 'Theme: Auto', light: 'Theme: Light', dark: 'Theme: Dark' };
+  let mode = sheet.media === 'all' ? 'dark' : sheet.media === 'not all' ? 'light' : 'auto';
+  try {
+    const saved = localStorage.getItem('glass-theme');
+    if (modes.includes(saved)) mode = saved;
+  } catch (e) {}
+
+  function applyMode() {
+    const dark = mode === 'dark' || (mode === 'auto' && system.matches);
+    sheet.media = mode === 'auto' ? system.media : dark ? 'all' : 'not all';
+    document.documentElement.dataset.theme = mode;
+    document.documentElement.dataset.darkmode = String(dark);
+    meta.content = dark ? '#2c2e3a' : '#f5f5f7';
+  }
+
+  applyMode();
+  system.addEventListener('change', function() {
+    if (mode === 'auto') applyMode();
+  });
+
+  document.addEventListener('DOMContentLoaded', function() {
+    const button = document.getElementById('theme-toggle');
+    if (!button) return;
+    function updateLabel() {
+      button.title = labels[mode];
+      button.setAttribute('aria-label', labels[mode]);
+    }
+    updateLabel();
+    button.addEventListener('click', function() {
+      mode = modes[(modes.indexOf(mode) + 1) % modes.length];
+      try { localStorage.setItem('glass-theme', mode); } catch (e) {}
+      applyMode();
+      updateLabel();
+    });
+  });
+})();
+</script>
