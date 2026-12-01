@@ -1028,6 +1028,12 @@ body.has-sub-nav #content-wrap {
 :is(#maincontent, #view) .Dashboard [data-tab="internet"] > :first-child > :first-child > h3:first-child {
   margin-top: 0;
 }
+/* Dashboard cards with no content at all (no interface data, empty
+   sections) must not render as blank glass bars. */
+.Dashboard .cbi-section:empty,
+.Dashboard .cbi-section:not(:has(*)) {
+  display: none;
+}
 /* Status badges inside section headings align with the title text */
 .Dashboard h3 .label,
 .cbi-section h3 .label {
