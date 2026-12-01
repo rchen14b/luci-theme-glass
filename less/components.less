@@ -225,6 +225,8 @@
 }
 
 /* ---- Inputs ---- */
+@input-max-width: 400px;
+
 .cbi-input-text,
 .cbi-input-password,
 input[type="text"],
@@ -232,7 +234,7 @@ input[type="password"],
 input[type="number"],
 textarea {
   width: 100%;
-  max-width: 400px;
+  max-width: @input-max-width;
   padding: var(--space-sm) var(--space-md);
   background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--color-border-strong);
@@ -250,6 +252,67 @@ textarea {
   &:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+  }
+}
+
+/* LuCI keeps the same password input and button when it toggles the type. */
+.control-group:has(> .cbi-input-password ~ button.cbi-button-neutral) {
+  @toggle-width: 2.5rem;
+  position: relative;
+  max-width: @input-max-width;
+
+  > .cbi-input-password {
+    display: block;
+    min-width: 0;
+    padding-inline-end: calc(@toggle-width + var(--space-xs));
+
+    &::-ms-reveal {
+      display: none;
+    }
+  }
+
+  > .cbi-input-password ~ button.cbi-button-neutral {
+    position: absolute;
+    inset-block: 1px;
+    inset-inline-end: 1px;
+    width: @toggle-width;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    color: var(--color-text-secondary);
+    font-size: 0;
+
+    &::before {
+      content: "";
+      width: 1.25rem;
+      height: 1.25rem;
+      background-color: currentColor;
+      -webkit-mask: url("../img/password-eye.svg") center / contain no-repeat;
+      mask: url("../img/password-eye.svg") center / contain no-repeat;
+    }
+
+    &:hover,
+    &:focus-visible {
+      color: var(--color-text);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  > .cbi-input-password[type="text"] ~ button.cbi-button-neutral::after {
+    content: "";
+    position: absolute;
+    width: 1.35rem;
+    height: 1.5px;
+    background-color: currentColor;
+    transform: rotate(45deg);
   }
 }
 
@@ -562,7 +625,7 @@ table.cbi-section-table {
       text-align: right;
       white-space: nowrap;
 
-      .cbi-button {
+      .cbi-button:not(:where(.cbi-input-password ~ button.cbi-button-neutral)) {
         min-width: 6rem;
         width: 6rem;
         text-align: center;
