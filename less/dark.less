@@ -589,3 +589,10 @@ div[style*="display:grid;grid-template-columns:repeat"] > .ifacebox {
 ::selection {
   background: rgba(var(--color-primary-rgb), 0.35);
 }
+
+/* Save button: the light-mode green rgb(36,138,61) is only 3.9:1 on dark
+   glass; the dark success green reaches WCAG AA */
+.cbi-button-save,
+.cbi-button-save:hover {
+  color: var(--color-success);
+}
