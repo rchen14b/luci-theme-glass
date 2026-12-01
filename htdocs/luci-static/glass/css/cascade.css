@@ -1018,6 +1018,16 @@ body.has-sub-nav #content-wrap {
 .Dashboard > .cbi-section {
   padding: var(--space-lg);
 }
+/* The first heading needs only the card inset. Later headings, including
+   IPv6 after the IPv4 table, keep the standalone section spacing. */
+.Dashboard .dashboard-charts > .cbi-section,
+.Dashboard .cbi-section[data-tab="internet"][data-tab-active="true"] {
+  padding-top: var(--space-md);
+}
+:is(#maincontent, #view) .Dashboard .dashboard-charts > .cbi-section > h3:first-child,
+:is(#maincontent, #view) .Dashboard [data-tab="internet"] > :first-child > :first-child > h3:first-child {
+  margin-top: 0;
+}
 /* Status badges inside section headings align with the title text */
 .Dashboard h3 .label,
 .cbi-section h3 .label {
