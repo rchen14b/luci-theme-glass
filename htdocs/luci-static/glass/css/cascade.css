@@ -2247,7 +2247,9 @@ body.modal-overlay-active #modal_overlay {
     margin-left: 0;
   }
   .menu-toggle {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .sidebar-overlay.active {
     display: block;
