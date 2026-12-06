@@ -42,7 +42,8 @@ input[type="text"],
 input[type="password"],
 input[type="number"],
 textarea,
-select {
+select,
+.cbi-dropdown:not(.btn):not(.cbi-button) {
   background: rgba(44, 44, 46, 0.55);
 }
 /* Login card */
