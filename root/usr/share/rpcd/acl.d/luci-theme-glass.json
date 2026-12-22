@@ -2,24 +2,52 @@
     "luci-theme-glass": {
         "description": "Grant access for luci-theme-glass",
         "read": {
-            "uci": [ "glass" ],
+            "uci": [
+                "glass"
+            ],
             "file": {
-                "/www/luci-static/glass/background/*": [ "list", "read" ]
+                "/www/luci-static/glass/background/*": [
+                    "list",
+                    "read"
+                ]
             },
             "ubus": {
-                "session": [ "access", "login" ],
-                "network.interface": [ "dump" ],
-                "network.device": [ "status" ],
-                "glass": [ "wallpapers", "current", "getSource", "nextBatch" ]
+                "session": [
+                    "access",
+                    "login"
+                ],
+                "network.interface": [
+                    "dump"
+                ],
+                "network.device": [
+                    "status"
+                ],
+                "glass": [
+                    "wallpapers",
+                    "current",
+                    "getSource",
+                    "nextBatch"
+                ],
+                "luci": [
+                    "getCPUUsage"
+                ]
             }
         },
         "write": {
-            "uci": [ "glass" ],
+            "uci": [
+                "glass"
+            ],
             "file": {
-                "/www/luci-static/glass/background/*": [ "write" ]
+                "/www/luci-static/glass/background/*": [
+                    "write"
+                ]
             },
             "ubus": {
-                "glass": [ "download", "remove", "setSource" ]
+                "glass": [
+                    "download",
+                    "remove",
+                    "setSource"
+                ]
             }
         }
     }

@@ -133,21 +133,9 @@ return view.extend({
 			_('Show live system stats (CPU, RAM, network, uptime) in the header. Disable to reduce resource usage on low-end devices.'));
 		o.default = '1';
 		o.rmempty = false;
-
-		o = s.option(form.Value, 'status_device', _('Throughput device'),
-			_('Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan.'));
-		o.placeholder = _('Auto-detect');
-		o.optional = true;
-		o.depends('status_bar', '1');
-		(data[5] || []).forEach(function(dev) {
-			var name = dev.getName();
-			if (name && name !== 'lo')
-				o.value(name);
-		});
-		o.validate = function(section_id, value) {
-			if (!value || /^[A-Za-z0-9_.:@-]{1,15}$/.test(value))
-				return true;
-			return _('Expecting a network device name');
+		o.onchange = function(ev, section_id, value) {
+			self.updateStatusBarSection(value === '1');
+			return true;
 		};
 
 		o = s.option(form.Flag, 'menu_accordion', _('Accordion mode'),
@@ -162,6 +150,39 @@ return view.extend({
 		o.value('16', _('Large (16px)'));
 		o.value('18', _('Extra Large (18px)'));
 		o.default = '14';
+
+		/* ── Status Bar ── */
+		var statusSection = m.section(form.NamedSection, 'global', 'global', _('Status Bar'));
+		statusSection.anonymous = true;
+		var renderStatusContents = statusSection.renderContents;
+		statusSection.renderContents = function(data) {
+			var node = renderStatusContents.call(this, data);
+			node.classList.add('glass-status-bar-section');
+			return node;
+		};
+
+		o = statusSection.option(form.Flag, 'status_memory_percent', _('Show memory as percentage'),
+			_('Display memory usage in the header as a percentage. Disable to show used and total memory instead.'));
+		o.default = '1';
+		o.rmempty = false;
+		o.depends('status_bar', '1');
+		o.retain = true;
+
+		o = statusSection.option(form.Value, 'status_device', _('Throughput device'),
+			_('Network device the header throughput indicator monitors. Leave empty to detect the WAN device automatically. With PPPoE and hardware offloading, pick the physical WAN port (e.g. wan) instead of pppoe-wan.'));
+		o.placeholder = _('Auto-detect');
+		o.optional = true;
+		o.depends('status_bar', '1');
+		(data[5] || []).forEach(function(dev) {
+			var name = dev.getName();
+			if (name && name !== 'lo')
+				o.value(name);
+		});
+		o.validate = function(section_id, value) {
+			if (!value || /^[A-Za-z0-9_.:@-]{1,15}$/.test(value))
+				return true;
+			return _('Expecting a network device name');
+		};
 
 		/* ── Colors ── */
 		s = m.section(form.NamedSection, 'global', 'global', _('Accent Colors'));
@@ -389,7 +410,19 @@ return view.extend({
 			});
 		}
 
-		return m.render();
+		return Promise.resolve(m.render()).then(function(node) {
+			self.updateStatusBarSection((uci.get('glass', 'global', 'status_bar') || '1') === '1', node);
+			return node;
+		});
+	},
+
+	updateStatusBarSection: function(enabled, root) {
+		var scope = root && root.querySelector ? root : document;
+		var section = scope.querySelector('.glass-status-bar-section');
+		if (section) {
+			section.hidden = !enabled;
+			section.classList.toggle('hidden', !enabled);
+		}
 	},
 
 	renderGallery: function() {
